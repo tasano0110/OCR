@@ -1,4 +1,13 @@
 /**
+ * 画像データ
+ */
+export interface ImageData {
+  base64: string;
+  pageIndex: number;
+  filename?: string; // 画像のファイル名（例: img-1.jpeg）
+}
+
+/**
  * OCR APIのレスポンス型定義
  */
 export interface OcrApiResponse {
@@ -7,6 +16,7 @@ export interface OcrApiResponse {
   size?: number;
   message?: string;
   text?: string;
+  images?: ImageData[];
   error?: string;
 }
 

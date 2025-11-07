@@ -33,13 +33,14 @@ export async function POST(request: NextRequest) {
     // PDFのArrayBufferを取得
     const arrayBuffer = await file.arrayBuffer();
 
-    // Mistral OCR APIを呼び出してテキストを抽出
-    const extractedText = await callMistralOcr(arrayBuffer, filename);
+    // Mistral OCR APIを呼び出してテキストと画像を抽出
+    const { text, images } = await callMistralOcr(arrayBuffer, filename);
 
     // 成功レスポンスを返す
     const response: OcrApiResponse = {
       ok: true,
-      text: extractedText,
+      text,
+      images,
       filename,
     };
 
